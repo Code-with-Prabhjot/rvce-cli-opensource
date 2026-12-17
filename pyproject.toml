@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rvce-cli"
+version = "0.1.0"
+description = "A command-line tool with small, useful utilities for RVCE students"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ACM RVCE" }]
+dependencies = ["typer>=0.15", "rich>=13"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+rvce = "rvce_cli.main:app"
+
+[project.urls]
+Repository = "https://github.com/acmrvce/rvce-cli-opensource"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rvce_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]

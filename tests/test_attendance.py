@@ -1,0 +1,42 @@
+import pytest
+from typer.testing import CliRunner
+
+from rvce_cli.commands.attendance import classes_needed
+from rvce_cli.main import app
+
+
+@pytest.mark.parametrize(
+    "attended, total, target, expected",
+    [
+        (32, 42, 85, 25),
+        (17, 20, 85, 0),  # exactly on target
+        (40, 42, 85, 0),  # above target
+        (0, 1, 50, 1),
+        (10, 10, 100, 0),
+    ],
+)
+def test_classes_needed(attended, total, target, expected):
+    assert classes_needed(attended, total, target) == expected
+
+
+@pytest.mark.parametrize(
+    "attended, total, target",
+    [(0, 0, 85), (-1, 10, 85), (11, 10, 85), (5, 10, 0), (5, 10, 101), (9, 10, 100)],
+)
+def test_invalid_input_raises(attended, total, target):
+    with pytest.raises(ValueError):
+        classes_needed(attended, total, target)
+
+
+def test_cli():
+    result = CliRunner().invoke(
+        app, ["attendance", "--attended", "32", "--total", "42"]
+    )
+    assert result.exit_code == 0
+    assert "next 25 classes" in result.output
+
+
+def test_cli_error():
+    result = CliRunner().invoke(app, ["attendance", "--attended", "5", "--total", "0"])
+    assert result.exit_code == 1
+    assert "greater than 0" in result.output

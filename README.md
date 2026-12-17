@@ -1,0 +1,44 @@
+# rvce-cli
+
+Small, useful terminal utilities for RVCE students, built by students as part of the ACM RVCE Open Source Program.
+
+## Commands
+
+| Command | What it does | Status |
+|---|---|---|
+| `rvce cgpa --sgpa 8.4 9.1 8.7 8.9` | Calculates your CGPA from semester SGPAs | Ready |
+| `rvce attendance --attended 32 --total 42 --target 85` | Tells you how many classes you need to reach a target | Ready |
+| `rvce contests --upcoming` | Lists upcoming programming contests | Not built yet |
+
+## Quick start
+
+You need Python 3.10 or newer.
+
+```bash
+git clone https://github.com/acmrvce/rvce-cli-opensource.git
+cd rvce-cli-opensource
+
+python -m venv .venv
+source .venv/bin/activate          # macOS / Linux / WSL
+# source .venv/Scripts/activate    # Windows (Git Bash)
+# .venv\Scripts\Activate.ps1       # Windows (PowerShell)
+
+pip install -e ".[dev]"
+
+rvce --help
+pytest
+```
+
+## Contributing
+
+New to open source? Start here:
+
+1. Read the [Contributor Handbook](docs/handbook.md) ([Word version](docs/rvce-cli-contributor-handbook.docx)).
+2. Follow [CONTRIBUTING.md](CONTRIBUTING.md) to set up and open your first PR.
+3. Pick a `good first issue` from the [issues tab](https://github.com/acmrvce/rvce-cli-opensource/issues).
+
+Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,27 @@
+name: Bug report
+description: Something is broken
+labels: ["bug", "needs-triage"]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: The exact command you ran and the full output or error message.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: OS and Python version
+      placeholder: Windows 11, Python 3.12
+    validations:
+      required: true

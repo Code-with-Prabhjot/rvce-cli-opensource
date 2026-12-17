@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a new command or improvement
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How would it be used?
+      description: Show an example command and the output you imagine.
+      placeholder: |
+        $ rvce exam-countdown
+        12 days until CIE 2
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Suggested level
+      options:
+        - "🟢 Starter"
+        - "🟡 Feature"
+        - "🟠 Advanced"
+        - "🔴 Core"
+        - Not sure
+    validations:
+      required: true

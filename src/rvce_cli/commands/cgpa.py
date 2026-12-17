@@ -1,0 +1,41 @@
+"""Calculate CGPA from semester SGPAs.
+
+This is a reference command: read it before writing your own. Note that the
+logic (`calculate_cgpa`) is a plain function, separate from the CLI wrapper
+(`cgpa`), which makes the logic easy to test.
+"""
+
+from decimal import ROUND_HALF_UP, Decimal
+
+import typer
+from rich import print
+
+from rvce_cli.core.formatting import fail
+
+app = typer.Typer()
+
+
+def calculate_cgpa(sgpas: list[float]) -> Decimal:
+    """Return the average of the given SGPAs, rounded to 2 decimal places.
+
+    Every semester is weighted equally (credits are not considered).
+    """
+    if not sgpas:
+        raise ValueError("Enter at least one SGPA")
+    if not all(0 <= s <= 10 for s in sgpas):
+        raise ValueError("Each SGPA must be between 0 and 10")
+    # Decimal, because with floats 8.775 can round down to 8.77.
+    average = sum(Decimal(str(s)) for s in sgpas) / len(sgpas)
+    return average.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+@app.command()
+def cgpa(
+    values: list[float] = typer.Argument(..., help="SGPA of each semester."),
+    sgpa: bool = typer.Option(False, "--sgpa", help="Treat the values as SGPAs."),
+):
+    """Calculate your CGPA. Example: rvce cgpa --sgpa 8.4 9.1 8.7 8.9"""
+    try:
+        print(f"CGPA: [bold green]{calculate_cgpa(values)}[/bold green]")
+    except ValueError as e:
+        fail(str(e))

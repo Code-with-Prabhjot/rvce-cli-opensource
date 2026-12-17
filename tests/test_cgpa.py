@@ -1,0 +1,31 @@
+import pytest
+from typer.testing import CliRunner
+
+from rvce_cli.commands.cgpa import calculate_cgpa
+from rvce_cli.main import app
+
+
+@pytest.mark.parametrize(
+    "sgpas, expected",
+    [([8.4, 9.1, 8.7, 8.9], "8.78"), ([9.0], "9.00"), ([0, 10], "5.00")],
+)
+def test_calculate_cgpa(sgpas, expected):
+    assert str(calculate_cgpa(sgpas)) == expected
+
+
+@pytest.mark.parametrize("bad", [[], [-1], [10.1], [8, 15], [float("nan")]])
+def test_invalid_input_raises(bad):
+    with pytest.raises(ValueError):
+        calculate_cgpa(bad)
+
+
+def test_cli():
+    result = CliRunner().invoke(app, ["cgpa", "--sgpa", "8.4", "9.1", "8.7", "8.9"])
+    assert result.exit_code == 0
+    assert "CGPA: 8.78" in result.output
+
+
+def test_cli_error():
+    result = CliRunner().invoke(app, ["cgpa", "--sgpa", "11"])
+    assert result.exit_code == 1
+    assert "between 0 and 10" in result.output
