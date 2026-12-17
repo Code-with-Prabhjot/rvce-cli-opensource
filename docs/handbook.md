@@ -216,7 +216,7 @@ Go to the **Issues** tab. Filter by label to find something that matches your le
 
 ## Step 2: Claim it
 
-Comment /claim on the issue. A bot or maintainer will assign it to you. **Do not start work on an issue assigned to someone else.**
+Comment /claim on the issue. A repo admin will assign it to you. **Do not start work on an issue assigned to someone else.**
 
 ## Step 3: Sync and create a branch
 
@@ -322,17 +322,17 @@ Every issue has a difficulty label. Start at 🟢 and move up. Your **first** PR
 
 # 8. Project Rules
 
-These rules keep the project fair and keep reviews moving. Breaking them repeatedly will mean your PRs are closed without review.
+These rules keep the project fair and keep reviews moving.
 
 ## Claiming
 
 - **One open issue per person at a time.** Finish or release it before claiming another.
 
-- **5-day time-box.** If there is no activity (commit, PR or comment) for 5 days, the issue is unassigned and given to someone else.
+- **5-day time-box.** If there is no activity (commit, PR or comment) for 5 days, the issue is unassigned and given to someone else. The timer pauses once your PR is open.
 
 - If you cannot finish, comment /unclaim. That is completely fine and much better than going silent.
 
-- Never open a PR for an issue that is not assigned to you. It will be closed.
+- Only open a PR for an issue that is assigned to you.
 
 ## Pull requests
 
@@ -340,7 +340,7 @@ These rules keep the project fair and keep reviews moving. Breaking them repeate
 
 - Every code change must include tests. No tests, no merge.
 
-- CI must be green before review starts.
+- CI must be green before review starts. On your first PR, an admin may need to approve the CI run.
 
 - Keep PRs small. Under 200 lines changed is ideal.
 
@@ -362,7 +362,7 @@ You may use AI coding assistants, as professional developers do. However:
 
 - Mention in your PR description if a significant part was AI-generated.
 
-- Low-effort, unreviewed AI output will be closed. Maintainers in real projects do the same.
+- Review and test any AI output yourself before submitting it.
 
 ## Licence
 
@@ -595,7 +595,7 @@ New issues are added regularly. You can also propose your own command idea by op
 
 **Q: My PR has not been reviewed in 48 hours. What do I do?**
 
-Leave one polite comment on the PR tagging the reviewers group, or mention it in the community channel.
+Leave one polite comment on the PR tagging the reviewers (the repo admins, listed in CONTRIBUTING.md), or mention it in the community channel.
 
 **Q: Can two people work on one issue?**
 
