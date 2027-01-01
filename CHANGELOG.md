@@ -11,6 +11,7 @@ This project uses [semantic versioning](https://semver.org).
 - `rvce attendance` command
 - `rvce bunk` command
 - Placeholder for `rvce contests`
+- TOML config file support (`config.toml` / `RVCE_CLI_CONFIG`) for default command values (wired into `rvce attendance --target`)
 
 ### Fixed
 
