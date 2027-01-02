@@ -15,6 +15,7 @@ This project uses [semantic versioning](https://semver.org).
 - Placeholder for `rvce contests`
 - TOML config file support (`config.toml` / `RVCE_CLI_CONFIG`) for default command values (wired into `rvce attendance --target`)
 - `rvce pomodoro` command for running work/break focus sessions
+- Shared packaged RVCE data loader (`rvce_cli.core.data`) with `rvce.edu.in` URL validation, staleness warnings, and data policy doc (`docs/rvce-data.md`)
 
 ### Fixed
 
