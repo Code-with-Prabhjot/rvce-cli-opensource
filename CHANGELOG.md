@@ -16,4 +16,6 @@ This project uses [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Print CLI error messages to `stderr` instead of `stdout`
+
 ### Changed
